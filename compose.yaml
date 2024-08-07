@@ -24,6 +24,8 @@ services:
       POSTGRES_USER: main
       POSTGRES_DB: main
 
+networks:
+  network:
 # Mercure is installed as a Caddy module, prevent the Flex recipe from installing another service
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###
