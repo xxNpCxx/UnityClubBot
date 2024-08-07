@@ -22,3 +22,5 @@ services:
       - php
     networks:
       - nginx-network
+networks:
+  nginx-network
