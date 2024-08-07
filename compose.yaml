@@ -17,15 +17,20 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+    networks:
+      - unityclubbot_default
   database:
     image: 'postgres:alpine'
     environment:
       POSTGRES_PASSWORD: main
       POSTGRES_USER: main
       POSTGRES_DB: main
+    networks:
+      - unityclubbot_default
 
 networks:
-  network:
+  unityclubbot_default:
+    external: true
 # Mercure is installed as a Caddy module, prevent the Flex recipe from installing another service
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###
