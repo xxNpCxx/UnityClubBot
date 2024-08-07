@@ -1,0 +1,4 @@
+telegram_bot:
+    api_token: TELEGRAM_API_TOKEN
+#webhook:
+#    url: https://localhost/tg-webhook
