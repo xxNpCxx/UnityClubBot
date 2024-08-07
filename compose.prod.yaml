@@ -23,4 +23,4 @@ services:
     networks:
       - nginx-network
 networks:
-  nginx-network
+  - nginx-network
