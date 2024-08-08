@@ -8,6 +8,9 @@
 
 {$CADDY_EXTRA_CONFIG}
 
+{
+    auto_https disable
+}
 {$SERVER_NAME:localhost} {
 	log {
 		# Redact the authorization query parameter that can be set by Mercure
