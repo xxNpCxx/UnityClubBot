@@ -2,7 +2,6 @@ apps:
     http:
         servers:
             srv0:
-                auto_https: disable
                 listen:
                     - ":80"
                 routes:
@@ -10,8 +9,26 @@ apps:
                           - handler: subroute
                             routes:
                                 - match:
-                                      - host: ["юнитиклаб.рф"]
+                                      - host: ["xn--b1aebb0ce3a6j.xn--p1ai"]  # Пунюкод версия "юнитиклаб.рф"
                                   handle:
                                       - handler: reverse_proxy
                                         upstreams:
                                             - dial: "45.154.35.188:80"
+            srv1:
+                listen:
+                    - ":443"
+                routes:
+                    - handle:
+                          - handler: subroute
+                            routes:
+                                - match:
+                                      - host: ["xn--b1aebb0ce3a6j.xn--p1ai"]  # Пунюкод версия "юнитиклаб.рф"
+                                  handle:
+                                      - handler: reverse_proxy
+                                        upstreams:
+                                            - dial: "45.154.35.188:80"
+#                tls:
+#                    certificates:
+#                        load_files:
+#                            - certificate: /path/to/your/cert.crt
+#                              key: /path/to/your/key.key
