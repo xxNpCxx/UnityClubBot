@@ -18,7 +18,7 @@
 		}
 	}
 
-	root * /app/public
+	root * /home/unity/UnityClubBot
 	encode zstd br gzip
 
 	mercure {
