@@ -7,3 +7,4 @@ controllers:
 telegram_webhook:
     path: /tg-webhook
     controller: telegram_bot.webhook_controller
+
