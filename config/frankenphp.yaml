@@ -1,0 +1,7 @@
+# frankenphp.yaml
+http:
+    address: ":80"
+    enable_tls: true
+    workers:
+        - address: ":80"
+          script: /app/public/index.php
