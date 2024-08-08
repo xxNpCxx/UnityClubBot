@@ -12,7 +12,6 @@ services:
       - "9000:9000"
     volumes:
       - .:/home/unity/UnityClubBot
-      - ./Caddyfile:/etc/caddy/Caddyfile
     networks:
       - unityclubbot_default
         
