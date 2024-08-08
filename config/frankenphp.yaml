@@ -1,0 +1,17 @@
+apps:
+    http:
+        servers:
+            srv0:
+                auto_https: disable
+                listen:
+                    - ":80"
+                routes:
+                    - handle:
+                          - handler: subroute
+                            routes:
+                                - match:
+                                      - host: ["юнитиклаб.рф"]
+                                  handle:
+                                      - handler: reverse_proxy
+                                        upstreams:
+                                            - dial: "45.154.35.188:80"

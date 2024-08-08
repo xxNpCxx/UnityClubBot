@@ -3,9 +3,6 @@
 
 	frankenphp {
 		{$FRANKENPHP_CONFIG}
-		{
-    		auto_https disable
-		}
 	}
 }
 
