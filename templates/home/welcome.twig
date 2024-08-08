@@ -26,6 +26,8 @@
         .logo {
             max-width: 150px;
             margin: 0 auto 20px;
+            position: relative;
+            top:-100px;
         }
         .description {
             font-size: 1.2em;
@@ -35,14 +37,9 @@
         .highlight {
             color: #0f0;
         }
-        .qr-codes {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 20px;
-        }
         .qr-code {
-            width: 100px;
-            height: 100px;
+            width: 250px;
+            height: 250px;
             background-color: #fff;
         }
         @media (max-width: 600px) {
@@ -60,15 +57,12 @@
     </style>
 </head>
 <body>
-<img src="logo-unity.png" alt="Логотип" class="logo">
+
 <div class="container">
     <p class="description">
         Добро пожаловать в клуб друзей! Мы путешествуем по всей России, играем в настольные игры, гуляем в парках и ходим на пикники. Присоединяйтесь к нам для незабываемых приключений и радостных моментов.
     </p>
-    <div class="qr-codes">
-        <img src="qr-tg-unityclub.png" alt="QR код 1" class="qr-code">
-        <img src="qr-tg-unityclub.png" alt="QR код 2" class="qr-code">
-    </div>
+    <img src="qr-tg-unityclub.png" alt="QR код 1" class="qr-code">
 </div>
 </body>
 </html>
