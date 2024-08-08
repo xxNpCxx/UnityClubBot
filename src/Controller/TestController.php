@@ -22,7 +22,7 @@ class TestController extends AbstractController
     }
 
     #[Route('/test/twig')]
-    public function twig(){
+    public function twig():Response{
         return $this->render('test/twig.html.twig',[
             'title' => 'Test twig title param'
         ]);
