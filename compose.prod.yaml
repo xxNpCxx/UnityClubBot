@@ -12,6 +12,9 @@ services:
       - "9000:9000"
     volumes:
       - .:/home/unity/UnityClubBot
+    networks:
+      - unityclubbot_default
+        
   nginx:
     image: nginx:stable-alpine
     ports:
