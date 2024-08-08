@@ -12,7 +12,7 @@ class TestController extends AbstractController
     #[Route('/')]
     public function homepage(): Response
     {
-        return $this->render('home/welcome',[
+        return $this->render('home/welcome.twig',[
             'title' => ' Юнити клаб - клуб друзей'
         ]);
     }
