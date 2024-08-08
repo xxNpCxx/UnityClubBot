@@ -12,7 +12,9 @@ class TestController extends AbstractController
     #[Route('/')]
     public function homepage(): Response
     {
-        return new Response("hi there");
+        return $this->render('home/welcome',[
+            'title' => ' Юнити клаб - клуб друзей'
+        ]);
     }
 
     #[Route('/browse/{slug}')]
