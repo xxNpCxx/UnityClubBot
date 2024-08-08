@@ -1,4 +1,4 @@
-юнитиклаб.рф 45.154.35.188 {
+45.154.35.188 {
     root * /home/unity/UnityClubBot/public
 
     # serve files directly if they can be found (e.g. CSS or JS files in public/)
