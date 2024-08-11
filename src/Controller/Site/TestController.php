@@ -16,17 +16,4 @@ class TestController extends AbstractController
             'title' => ' Юнити клаб - клуб друзей'
         ]);
     }
-
-    #[Route('/browse/{slug}')]
-    public function browse(string $slug):Response
-    {
-        return new Response("hi there from browse ".$slug);
-    }
-
-    #[Route('/test/twig')]
-    public function twig():Response{
-        return $this->render('test/twig.html.twig',[
-            'title' => 'Test twig title param'
-        ]);
-    }
 }
