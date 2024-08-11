@@ -16,6 +16,7 @@
         "luzrain/telegram-bot-bundle": "^2.0",
         "nyholm/psr7": "*",
         "runtime/frankenphp-symfony": "^0.2.0",
+        "symfony/asset": "7.1.*",
         "symfony/console": "7.1.*",
         "symfony/dotenv": "7.1.*",
         "symfony/flex": "^2",
