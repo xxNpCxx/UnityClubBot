@@ -22,7 +22,7 @@ final class OnMessageController
                 return new Method\SendMessage(
                     chatId: $message->chat->id,
                     text: sprintf(
-                        "@%s \n %s \n\n %s", $newMember->username,
+                        "Новый участник 👉 @%s 👈\n %s\n Для тебя вопрос 👇👇👇 \n %s", $newMember->username?? $newMember->firstname ?? 'скрытный',
                         self::randomGreeting(), self::randomProvocation()
                     )
                 );
