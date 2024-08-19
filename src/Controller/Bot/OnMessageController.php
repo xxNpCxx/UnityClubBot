@@ -9,32 +9,28 @@ use Luzrain\TelegramBotBundle\Attribute\OnEvent;
 
 final class OnMessageController
 {
-    const UNITY_DEV_THREAD_ID = 155;
-    const UNITY_MAIN_CHAT_ID = 1515;
 
 
-    // Listen any available event from Event namespace
+    /**
+     * Обработка добавления нового участника в группу.
+     */
     #[OnEvent(Event\Message::class)]
-    public function __invoke(Type\Message $message): Method
+    public function onNewChatMember(Type\Message $message): ?Method
     {
-        //self::debugevent();
-        return new Method\SendMessage(
-            chatId: $message->chat->id,
-            text: sprintf(
-                "@%s \n %s \n\n %s", $message->from->username, self::randomGreeting(), self::randomProvocation()
-            )
-        );
-    }
+        if (!empty($message->newChatMembers)) {
+            foreach ($message->newChatMembers as $newMember) {
+                return new Method\SendMessage(
+                    chatId: $message->chat->id,
+                    text: sprintf(
+                        "Новый участник 👉 @%s 👈\n %s\n Для тебя вопрос 👇👇👇 \n %s", $newMember->username?? $newMember->firstname ?? 'скрытный',
+                        self::randomGreeting(), self::randomProvocation()
+                    )
+                );
+            }
+        }
 
-/*    private function debugevent(): Method
-    {
-        /* return new Method\SendMessage(
-             chatId:
-             text:
-             'Make event on thread:' . $message->messageThreadId . PHP_EOL .
-             'With text: ' . $message->text ?? 'empty' .
-         'From:' . $message->from->username ?? $message->from->firstName
-         );*/
+        return null;
+    }
 
     private function randomProvocation(): string
     {
@@ -90,6 +86,7 @@ final class OnMessageController
             'Какой самый сумасшедший поступок ты совершал(а)? 🤪',
             'Какие три слова описывают тебя лучше всего? 📝',
         ];
+
         return $list[array_rand($list)];
     }
 
@@ -149,6 +146,7 @@ final class OnMessageController
             'Ты нашел своё место под солнцем! ☀️',
             'С тобой каждый день – праздник! 🎊',
         ];
+
         return $list[array_rand($list)];
     }
 }
