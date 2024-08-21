@@ -1,4 +1,4 @@
 telegram_bot:
-    api_token: 7084712429:AAHMMUuGXK6MHDvIGnPV5r6MBfjNdS13Tp4
+    api_token: '%env(resolve:TELEGRAM_API_TOKEN)%'
 #webhook:
 #    url: https://localhost/tg-webhook
