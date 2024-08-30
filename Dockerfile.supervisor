@@ -22,8 +22,6 @@ RUN apk --no-cache add \
     php-tokenizer \
     supervisor
 
-# Создание символической ссылки для PHP 8
-RUN ln -s /usr/bin/php8 /usr/bin/php
 # Копирование конфигурации supervisor
 COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
