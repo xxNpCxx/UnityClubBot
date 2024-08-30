@@ -14,4 +14,13 @@ services:
       - .:/home/unity/UnityClubBot
     networks:
       - unityclubbot_default
+  supervisor:
+    build:
+      context: .
+      dockerfile: Dockerfile.supervisor
+    container_name: supervisor
+    volumes:
+      - .:/home/unity/UnityClubBot
+    depends_on:
+      - php
 

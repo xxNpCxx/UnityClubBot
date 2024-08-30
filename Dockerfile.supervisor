@@ -1,0 +1,10 @@
+FROM alpine:latest
+
+# Установка supervisor
+RUN apk --no-cache add supervisor
+
+# Копирование конфигурации supervisor
+COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Команда запуска supervisor
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/supervisord.conf"]
