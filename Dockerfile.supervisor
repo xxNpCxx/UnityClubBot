@@ -1,8 +1,23 @@
 FROM alpine:latest
 
-# Установка supervisor
-RUN apk --no-cache add supervisor
+# Установка PHP 8 и Supervisor
+RUN apk --no-cache add \
+    php8 \
+    php8-fpm \
+    php8-opcache \
+    php8-mysqli \
+    php8-pdo \
+    php8-pdo_mysql \
+    php8-mbstring \
+    php8-json \
+    php8-session \
+    php8-phar \
+    php8-ctype \
+    php8-tokenizer \
+    supervisor
 
+# Создание символической ссылки для PHP 8
+RUN ln -s /usr/bin/php8 /usr/bin/php
 # Копирование конфигурации supervisor
 COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 
