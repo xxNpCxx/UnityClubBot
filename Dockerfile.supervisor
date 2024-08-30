@@ -1,6 +1,4 @@
-FROM alpine:3.18
-
-FROM alpine:3.18
+FROM alpine:latest
 
 # Добавляем edge репозитории и обновляем apk index
 RUN echo "http://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories && \
@@ -29,3 +27,8 @@ RUN ln -s /usr/bin/php /usr/bin/php8
 
 # Создание символической ссылки для PHP 8
 RUN ln -s /usr/bin/php8 /usr/bin/php
+# Копирование конфигурации supervisor
+COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Команда запуска supervisor
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
