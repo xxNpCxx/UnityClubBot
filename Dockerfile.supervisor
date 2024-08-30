@@ -1,20 +1,31 @@
 FROM alpine:3.18
 
-# Добавление community репозиториев и установка PHP 8 и Supervisor
+FROM alpine:3.18
+
+# Добавляем edge репозитории и обновляем apk index
+RUN echo "http://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories && \
+    echo "http://dl-cdn.alpinelinux.org/alpine/edge/community" >> /etc/apk/repositories && \
+    echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories && \
+    apk update
+
+# Установка PHP 8 и Supervisor
 RUN apk --no-cache add \
-    php8 \
-    php8-fpm \
-    php8-opcache \
-    php8-mysqli \
-    php8-pdo \
-    php8-pdo_mysql \
-    php8-mbstring \
-    php8-json \
-    php8-session \
-    php8-phar \
-    php8-ctype \
-    php8-tokenizer \
+    php \
+    php-fpm \
+    php-opcache \
+    php-mysqli \
+    php-pdo \
+    php-pdo_mysql \
+    php-mbstring \
+    php-json \
+    php-session \
+    php-phar \
+    php-ctype \
+    php-tokenizer \
     supervisor
+
+# Создание символической ссылки для PHP 8
+RUN ln -s /usr/bin/php /usr/bin/php8
 
 # Создание символической ссылки для PHP 8
 RUN ln -s /usr/bin/php8 /usr/bin/php
