@@ -1,6 +1,6 @@
-FROM alpine:latest
+FROM alpine:3.18
 
-# Установка PHP 8 и Supervisor
+# Добавление community репозиториев и установка PHP 8 и Supervisor
 RUN apk --no-cache add \
     php8 \
     php8-fpm \
@@ -18,8 +18,3 @@ RUN apk --no-cache add \
 
 # Создание символической ссылки для PHP 8
 RUN ln -s /usr/bin/php8 /usr/bin/php
-# Копирование конфигурации supervisor
-COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
-
-# Команда запуска supervisor
-CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]
