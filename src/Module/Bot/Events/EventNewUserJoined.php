@@ -1,35 +1,43 @@
 <?php
 
-namespace App\Controller\Bot;
+namespace App\Module\Bot\Events;
 
-use Luzrain\TelegramBotApi\Event;
-use Luzrain\TelegramBotApi\Method;
 use Luzrain\TelegramBotApi\Type;
-use Luzrain\TelegramBotBundle\Attribute\OnEvent;
+use Luzrain\TelegramBotApi\Method;
 
-final class OnMessageController
+
+class EventNewUserJoined implements IEvent
 {
+    private ?Type\Message $message = null;
+    private bool $isHit = false;
 
-
-    /**
-     * Обработка добавления нового участника в группу.
-     */
-    #[OnEvent(Event\Message::class)]
-    public function onNewChatMember(Type\Message $message): ?Method
+    public function hitTest(Type\Message $message): EventNewUserJoined
     {
         if (!empty($message->newChatMembers)) {
-            foreach ($message->newChatMembers as $newMember) {
-                return new Method\SendMessage(
-                    chatId: $message->chat->id,
-                    text: sprintf(
-                        "Новый участник 👉 @%s 👈\n %s\n Для тебя вопрос 👇👇👇 \n %s", $newMember->username?? $newMember->firstname ?? 'скрытный',
-                        self::randomGreeting(), self::randomProvocation()
-                    )
-                );
-            }
+            $this->message = $message;
+            $this->isHit = true;
         }
 
-        return null;
+        return $this;
+    }
+
+    public function isHit(): bool
+    {
+        return $this->isHit;
+    }
+
+    public function process()
+    {
+        foreach ($this->message->newChatMembers as $newMember) {
+            new Method\SendMessage(
+                chatId: $this->message->chat->id,
+                text: sprintf(
+                    "Новый участник 👉 @%s 👈\n %s\n Для тебя вопрос 👇👇👇 \n %s",
+                    $newMember->username ?? $newMember->firstname ?? 'скрытный',
+                    self::randomGreeting(), self::randomProvocation()
+                )
+            );
+        }
     }
 
     private function randomProvocation(): string
