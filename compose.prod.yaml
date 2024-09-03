@@ -14,4 +14,9 @@ services:
       - .:/home/unity/UnityClubBot
     networks:
       - unityclubbot_default
-
+database:
+  networks:
+    - unityclubbot_default
+networks:
+  unityclubbot_default:
+    driver: bridge

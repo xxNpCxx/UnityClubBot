@@ -1,0 +1,29 @@
+# Production environment override
+services:
+  php:
+    build:
+      context: .
+      target: frankenphp_dev
+    environment:
+      APP_SECRET: ${APP_SECRET}
+      MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
+      MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
+    ports:
+      - "9001:9001"
+      - "${HTTP_PORT:-81}:81/tcp"
+    volumes:
+      - .:/home/unity/TestUnityClubBot
+    networks:
+      - unityclubbot_dev
+  
+  ###> doctrine/doctrine-bundle ###
+  database:
+    ports:
+      - "5433"
+    networks:
+      - unityclubbot_dev
+###< doctrine/doctrine-bundle ###
+
+networks:
+  unityclubbot_dev:
+    driver: bridge
