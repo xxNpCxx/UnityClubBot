@@ -2,7 +2,7 @@
 
 namespace App\Module\Bot;
 
-use App\Module\Bot\Events\EventNewUserJoined;
+use App\Module\Bot\Events\EventUserVote;
 use App\Module\Bot\Events\IEvent;
 use Luzrain\TelegramBotApi\Event;
 use Luzrain\TelegramBotApi\Type;
@@ -15,7 +15,7 @@ final class OnMessageController
      */
     private static $handledEvents
         = [
-            EventNewUserJoined::class,
+            EventUserVote::class,
         ];
 
     #[OnEvent(Event\Message::class)]

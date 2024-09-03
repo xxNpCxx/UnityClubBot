@@ -2,29 +2,11 @@
 
 namespace App\Module\Bot\Events;
 
-use Luzrain\TelegramBotApi\Type;
 use Luzrain\TelegramBotApi\Method;
 
 
-class EventNewUserJoined implements IEvent
+class EventNewUserJoined extends Event implements IEvent
 {
-    private ?Type\Message $message = null;
-    private bool $isHit = false;
-
-    public function hitTest(Type\Message $message): EventNewUserJoined
-    {
-        if (!empty($message->newChatMembers)) {
-            $this->message = $message;
-            $this->isHit = true;
-        }
-
-        return $this;
-    }
-
-    public function isHit(): bool
-    {
-        return $this->isHit;
-    }
 
     public function process()
     {
