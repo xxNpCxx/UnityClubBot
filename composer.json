@@ -14,6 +14,7 @@
         "doctrine/doctrine-migrations-bundle": "^3.3",
         "doctrine/orm": "^3.2",
         "luzrain/telegram-bot-bundle": "^2.0",
+        "nyholm/psr7": "^1.8",
         "runtime/frankenphp-symfony": "^0.2.0",
         "symfony/asset": "7.1.*",
         "symfony/console": "7.1.*",
