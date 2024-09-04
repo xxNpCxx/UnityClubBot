@@ -1,0 +1,30 @@
+FROM alpine:latest
+
+# Добавляем edge репозитории и обновляем apk index
+RUN echo "http://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositories && \
+    echo "http://dl-cdn.alpinelinux.org/alpine/edge/community" >> /etc/apk/repositories && \
+    echo "http://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories && \
+    apk update
+
+# Установка PHP 8 и Supervisor
+RUN apk --no-cache add \
+    php \
+    php-fpm \
+    php-opcache \
+    php-mysqli \
+    php-pdo \
+    php-pdo_mysql \
+    php-mbstring \
+    php-json \
+    php-session \
+    php-phar \
+    php-ctype \
+    php-tokenizer \
+    php-dom \
+    supervisor
+
+# Копирование конфигурации supervisor
+COPY ./docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+
+# Команда запуска supervisor
+CMD ["/usr/bin/supervisord", "-c", "/etc/supervisor/conf.d/supervisord.conf"]

@@ -14,9 +14,16 @@ services:
       - .:/home/unity/UnityClubBot
     networks:
       - unityclubbot_default
-database:
-  networks:
-    - unityclubbot_default
-networks:
-  unityclubbot_default:
-    driver: bridge
+  database:
+    networks:
+      - unityclubbot_default
+
+  supervisor:
+    build:
+      context: .
+      dockerfile: Dockerfile.supervisor
+    container_name: supervisor
+    volumes:
+      - .:/home/unity/UnityClubBot
+    depends_on:
+      - php
