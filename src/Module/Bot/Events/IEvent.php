@@ -3,7 +3,6 @@
 namespace App\Module\Bot\Events;
 
 use Luzrain\TelegramBotApi\Method;
-use Luzrain\TelegramBotApi\Type;
 
 interface IEvent
 {
@@ -11,17 +10,18 @@ interface IEvent
      * Функция, по которой определяется принадлежность к
      * событию класса, в котором она реализована.
      */
-    public function hitTest(Type\Message $message):IEvent;
+    public function hitTest(): IEvent;
 
     /**
      * Проверка на то, что событие сработало
+     *
      * @return bool
      */
-    public function isHit():bool;
+    public function isHit(): bool;
 
     /**
      * Реализация события
      */
-    public function process();
+    public function process(): ?Method;
 }
 

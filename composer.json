@@ -40,7 +40,8 @@
     "autoload": {
         "psr-4": {
             "App\\": "src/",
-            "App\\Module\\Bot\\": "src/Module/Bot/"
+            "App\\Module\\Bot\\": "src/Module/Bot/",
+            "App\\Module\\Bot\\Events\\": "src/Module/Bot/Events"
         }
     },
     "autoload-dev": {

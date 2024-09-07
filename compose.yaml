@@ -23,10 +23,6 @@ services:
       - database
   database:
     image: 'postgres:alpine'
-    environment:
-      POSTGRES_PASSWORD: main
-      POSTGRES_USER: main
-      POSTGRES_DB: main
 
 
   

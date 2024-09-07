@@ -1,25 +1,39 @@
 # Production environment override
 services:
   php:
+    env_file:
+      - .env.local
     build:
       context: .
       target: frankenphp_dev
+    volumes:
+      - ./:/TestUnityClubBot
+      - ./frankenphp/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./frankenphp/conf.d/app.dev.ini:/usr/local/etc/php/conf.d/app.dev.ini:ro
+      - /app/vendor
     environment:
-      APP_SECRET: ${APP_SECRET}
-      MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
-      MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET}
+      MERCURE_EXTRA_DIRECTIVES: demo
+      XDEBUG_MODE: "${XDEBUG_MODE:-off}"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-test}:${POSTGRES_PASSWORD:-test}@database:5432/${POSTGRES_DB:-test}?serverVersion=${POSTGRES_VERSION:-15}&charset=${POSTGRES_CHARSET:-utf8}
+
     ports:
       - "9001:9001"
       - "${HTTP_PORT:-81}:81/tcp"
-    volumes:
-      - .:/home/unity/TestUnityClubBot
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    tty: true
+    
     networks:
       - unityclubbot_dev
   
   ###> doctrine/doctrine-bundle ###
   database:
     ports:
-      - "5433"
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: test
+      POSTGRES_USER: test
+      POSTGRES_DB: test
     networks:
       - unityclubbot_dev
 ###< doctrine/doctrine-bundle ###

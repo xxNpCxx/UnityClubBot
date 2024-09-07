@@ -4,22 +4,43 @@ namespace App\Module\Bot\Events;
 
 use Luzrain\TelegramBotApi\Method;
 
-
 class EventNewUserJoined extends Event implements IEvent
 {
 
-    public function process()
+    public function process(): ?Method
     {
-        foreach ($this->message->newChatMembers as $newMember) {
-            new Method\SendMessage(
-                chatId: $this->message->chat->id,
+        $this->logger->debug(json_encode($this->type, JSON_PRETTY_PRINT));
+        $this->logger->info('EventNewUserJoined process start');
+        foreach ($this->type->newChatMembers as $newMember) {
+            $sendedMessage = new Method\SendMessage(
+                chatId: $this->type->chat->id,
                 text: sprintf(
                     "Новый участник 👉 @%s 👈\n %s\n Для тебя вопрос 👇👇👇 \n %s",
                     $newMember->username ?? $newMember->firstname ?? 'скрытный',
                     self::randomGreeting(), self::randomProvocation()
                 )
             );
+            $this->logger->info(
+                'Message '.json_encode($sendedMessage, JSON_PRETTY_PRINT)
+            );
+            $this->logger->info('EventNewUserJoined message sent');
+
+            return $sendedMessage;
         }
+        $this->logger->info('EventNewUserJoined process end');
+
+        return null;
+    }
+
+    public function hitTest(): IEvent
+    {
+        $this->logger->info('hitTest начался');
+
+        if ($this->type->newChatMembers) {
+            $this->isHit = true;
+        }
+
+        return $this;
     }
 
     private function randomProvocation(): string
