@@ -12,7 +12,7 @@ class IndexController extends AbstractController
     #[Route('/')]
     public function homepage(): Response
     {
-        return $this->render('home/welcome.twig',[
+        return $this->render('site/index.twig',[
             'title' => ' Юнити клаб - клуб друзей'
         ]);
     }
