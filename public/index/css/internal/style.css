@@ -1,0 +1,614 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap'); */
+
+/* Общий стиль */
+
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+html {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Xenia Extended", sans-serif;
+	font-size: 18px;
+	font-weight: 100;
+	background-color: #101010;
+	color: white;
+	display: flow-root;
+}
+
+a {
+	display: inline-block;
+
+	color: #fff;
+	text-decoration: none;
+
+}
+
+p {
+	margin: 0;
+    font-family: 'Gilroy Light', sans-serif;
+}
+
+p + p {
+	margin-top: 15px;
+}
+
+ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-weight: 500;
+	margin: 0;
+}
+
+
+
+section {
+	position: relative;
+	padding: 40px 0;
+	height: 100vh;
+}
+
+object {
+	cursor: pointer;
+}
+
+img {
+	/* display: block; */
+}
+
+.container {
+	max-width: 1100px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 0 15px;
+}
+
+/* Background */
+
+section::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: url('../../images/background.jpg') no-repeat center center;
+	background-size: cover;
+	filter: blur(10px); /* Размытие фона */
+	opacity: 0.5;
+	z-index: -1
+}
+
+/* Общие классы */
+
+.left-and-right {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+}
+
+.section__wrapper {
+	margin: 200px 0;
+}
+
+.section__title {
+	font-size: 5.6em;
+	line-height: 0.78;
+	text-transform: uppercase;
+}
+
+.section__subtitle {
+	font-size: 16px;
+	font-weight: 400;
+	text-transform: uppercase;
+	margin-bottom: 27px;
+}
+
+.section__note {
+	font-size: 20px;
+	font-weight: 600;
+	text-transform: uppercase;
+	margin-bottom: 27px;
+}
+
+.section__text {
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 24px;
+	margin-bottom: 30px;
+}
+
+.qr-code {
+	margin: 0 20px 40px;
+}
+
+
+/* Header */
+
+.header {
+	padding: 80px 0;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 1;
+}
+
+.header__wrapper {
+	position: relative;
+}
+
+.header__nav {
+}
+
+.header__list {
+	display: flex;
+	justify-content: space-between;
+	gap: 80px;
+	align-items: center;
+	flex-wrap: wrap;
+
+}
+
+.header__link {
+	font-size: 24px;
+	transition: 0.2s linear opacity;
+}
+
+.header__link:hover {
+	opacity: 0.7;
+}
+
+.header__btn {
+	float: right;
+	margin-top: 20px;
+	/* position: absolute;
+	right: 80px; */
+}
+
+.btn {
+	padding: 12px;
+	font-size: 12px;
+	text-align: center;
+
+
+	border: 1px solid #fff;
+	border-radius: 5px;
+	text-transform: uppercase;
+	transition: 0.2s linear opacity;
+}
+
+.btn:hover {
+	opacity: 0.7;
+}
+
+/* Intro */
+
+.intro__logo {
+	display: block;
+	margin: 160px auto 60px;
+}
+
+.intro__text {
+	font-size: 24px;
+	text-transform: uppercase;
+	text-align: center;
+	margin-bottom: 8px;
+}
+
+.intro__subtext {
+	font-size: 24px;
+	text-align: center;
+}
+
+/* Swiper */
+
+.center__swiper {
+	box-shadow: 0 5px 25px 0 #000000;
+
+
+}
+
+.swiper-container {
+
+}
+
+.swiper-wrapper {
+
+}
+
+.swiper-slide {
+
+}
+
+.swiper-pagination {
+
+}
+
+.swiper-horizontal>.swiper-pagination-bullets .swiper-pagination-bullet, .center__swiper-pagination{
+    /*noinspection CssUnresolvedCustomProperty*/
+    margin: 0 var(--swiper-pagination-bullet-horizontal-gap,15px)
+}
+
+
+.swiper-pagination-bullet {
+  width: 15px;  /* Ширина точки */
+  height: 15px; /* Высота точки */
+  background-color: #fff; /* Цвет точки по умолчанию */
+  opacity: 1; /* Полностью видимые точки */
+}
+
+/* Цвет активной точки */
+.swiper-pagination-bullet-active {
+  background-color: #7DFA8A; /* Например, томатный цвет */
+}
+
+/* Форма точки (если хочешь сделать, например, квадратной) */
+.swiper-pagination-bullet {
+  border-radius: 50%; /* По умолчанию круг, можно убрать для квадрата */
+}
+
+/* Можно добавить анимацию при переключении */
+.swiper-pagination-bullet {
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Анимация при активации точки */
+.swiper-pagination-bullet-active {
+  transform: scale(1.2); /* Увеличение активной точки */
+}
+
+/* Center Swiper  */
+
+
+.center__swiper {
+	position: absolute;
+	top: 80px;
+	left: -190px;
+	z-index: 3;
+	width: 350px;
+	height: 350px;
+}
+
+.mafia {
+
+}
+
+.mafia__wrapper {
+
+}
+
+.mafia__left-and-right {
+
+}
+
+.mafia__left {
+	width: 50%;
+}
+
+.mafia__center {
+	position: relative;
+}
+
+.mafia__right {
+	text-align: right;
+	width: 50%;
+	z-index: 2;
+}
+
+
+/* Travel */
+
+.section__left {
+	width: 50%;
+}
+
+.section__center {
+	position: relative;
+}
+
+.section__right {
+	width: 50%;
+}
+
+.travel__under-title {
+	font-weight: 400;
+	font-size: 36px;
+	text-transform: uppercase;
+}
+
+.travel__text {
+	margin: 40px 0;
+}
+
+.travel__btn {
+	width: 180px;
+}
+
+/* Sport */
+
+.sport__text {
+	margin: 100px 0 80px;
+}
+
+.airsoft__right {
+	text-align: right;
+}
+
+.airsoft__title {
+	position: relative;
+	right: 195px;
+	z-index: 3;
+}
+
+.airsoft__text {
+	margin: 80px 0 70px;
+}
+
+.karaoke {
+	text-align: right;
+}
+
+.karaoke__text {
+	margin: 50px 0;
+}
+
+/* Reviews */
+
+.reviews {
+	padding-top: 150px;
+}
+
+.reviews__wrapper {
+	text-align: center;
+}
+
+.reviews__suptitle {
+font-size: 40px;
+font-weight: 400;
+line-height: 42.34px;
+text-transform: uppercase;
+
+}
+.reviews__title {
+
+font-size: 100px;
+font-weight: 400;
+line-height: 105.86px;
+text-align: center;
+text-transform: uppercase;
+
+}
+.reviews__subtitle {
+	font-size: 40px;
+	font-weight: 400;
+	line-height: 42.34px;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.reviews__item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 30px;
+	max-width: 1000px;
+	border: 3px solid #D9D9D9;
+	border-radius: 1000px;
+	margin-top: 100px;
+}
+
+.reviews__photo {
+	border-radius: 1000px 0 0 1000px;
+}
+
+.reviews__review {
+}
+
+.reviews__name {
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 24px;
+	text-align: center;
+	margin-bottom: 30px;
+}
+
+.reviews__text {
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 24px;
+	text-align: center;
+}
+
+.reviews__invite {
+	padding-right: 50px;
+}
+
+.reviews__qr-code {
+	display: block;
+	margin: 0 auto;
+}
+
+.reviews__btn {
+	margin-top: 30px;
+}
+.btn {
+}
+
+/* Owners */
+
+.owners {
+	padding-top: 150px;
+}
+.owners__title {
+
+font-size: 100px;
+font-weight: 400;
+line-height: 105.86px;
+text-align: center;
+text-transform: uppercase;
+margin-bottom: 50px;
+}
+
+.owners__items {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 20px;
+}
+.owners__item {
+}
+.owners__img {
+	border-radius: 50%;
+	margin-bottom: 20px;
+}
+.owners__name {
+
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 17.6px;
+	text-align: center;
+	text-transform: uppercase;
+}
+.owners__text {
+
+font-size: 20px;
+font-weight: 400;
+line-height: 24px;
+text-align: center;
+
+}
+
+.owners__qr-code {
+	display: block;
+	margin: 40px auto;
+
+
+}
+
+.owners__btn {
+	display: block;
+	margin: auto;
+	float: none;
+}
+.btn {
+}
+
+/* Team */
+
+.team {
+	padding-top: 150px;
+}
+
+.team__title {
+
+font-size: 100px;
+font-weight: 400;
+line-height: 105.86px;
+text-align: center;
+text-transform: uppercase;
+}
+
+.team__item {
+	display: flex;
+
+	justify-content: space-between;
+	align-items: center;
+	gap: 30px;
+	max-width: 1000px;
+	border: 3px solid #D9D9D9;
+	border-radius: 1000px;
+	margin-top: 100px;
+}
+
+.team__photo {
+	border-radius: 1000px 0 0 1000px;
+}
+
+.team__name {
+	font-size: 30px;
+	font-weight: 400;
+	line-height: 24px;
+	text-align: center;
+	margin-bottom: 30px;
+}
+.team__prof {
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 24px;
+	text-align: center;
+}
+
+.team__info {
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 24px;
+	text-align: center;
+}
+
+.team__invite {
+	padding-right: 50px;
+
+}
+.team__btn {
+	margin-top: 30px;
+}
+
+.team__qr-code {
+	display: block;
+	margin: 0 auto;
+}
+
+/* Footer */
+
+.footer {
+	padding: 50px 0;
+	background-color: #fff;
+}
+
+.footer__wrapper {
+
+}
+.footer__items {
+	display: flex;
+	justify-content: space-around;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 30px;
+}
+.footer__item {
+	text-align: center;
+
+}
+.footer__support {
+	display: block;
+	text-transform: uppercase;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 21.17px;
+	color: #1F1810;
+}
+.footer__mail {
+	display: block;
+    font-family: "Gilroy Light", sans-serif;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 18px;
+	color: #1F1810;
+}
+.footer__quote {
+	color: #1F1810;
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 33.88px;
+	text-align: center;
+	text-transform: uppercase;
+}
